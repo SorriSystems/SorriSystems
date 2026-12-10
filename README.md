@@ -1,12 +1,14 @@
 <p align="center">
-  <img src="./assets/sorri-hero-banner.gif" alt="Sorri Systems - Proof-Carrying Verification in Lean 4" width="100%" />
+  <a href="https://sorri.world">
+    <img src="./assets/sorri-hero-banner.gif" alt="Sorri Systems - Proof-Carrying Verification in Lean 4" width="100%" />
+  </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/SorriSystems/vouchd"><img src="https://img.shields.io/badge/flagship-lean--proof-2563EB?style=flat-square&labelColor=111114" alt="Flagship: vouchd" /></a>
+  <a href="https://github.com/SorriSystems/vouchd"><img src="https://img.shields.io/badge/flagship-vouchd-2563EB?style=flat-square&labelColor=111114" alt="Flagship: vouchd" /></a>
   <a href="https://github.com/SorriSystems/vouchd/blob/main/Vouch/HygieneCheck.lean"><img src="https://img.shields.io/badge/lean_4_kernel-146_theorems_%7C_0_sorry-059669?style=flat-square&labelColor=111114" alt="146 theorems, 0 sorry" /></a>
   <a href="https://github.com/SorriSystems/vouchd/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/warm_eval-0.87_ms-111114?style=flat-square&labelColor=09090B" alt="0.87 ms warm eval" /></a>
-  <img src="https://img.shields.io/badge/website-TBA-111114?style=flat-square&labelColor=09090B" alt="Website: TBA" />
+  <a href="https://sorri.world"><img src="https://img.shields.io/badge/site-sorri.world-2563EB?style=flat-square&labelColor=111114" alt="Website: sorri.world" /></a>
 </p>
 
 ---
@@ -51,7 +53,8 @@ A zero-dependency Lean 4 proof engine (`0` external Lake packages) and native ND
   <img src="./assets/sorri-pfp-loop.gif" alt="Sorri Systems Mark" width="44" height="44" /><br />
   <sub>
     <a href="https://github.com/SorriSystems/vouchd">vouchd</a> &middot;
-    <a href="https://github.com/SorriSystems/vouchd/blob/main/SECURITY.md">Security &amp; TCB</a> &middot;
-    Website: TBA
+    <a href="https://sorri.world/docs">Docs</a> &middot;
+    <a href="https://sorri.world/security">Security &amp; TCB</a> &middot;
+    <a href="https://sorri.world">sorri.world</a>
   </sub>
 </p>
