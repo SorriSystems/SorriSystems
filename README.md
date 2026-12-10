@@ -1,0 +1,57 @@
+<p align="center">
+  <img src="./assets/sorri-hero-banner.gif" alt="Sorri Systems - Proof-Carrying Verification in Lean 4" width="100%" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/SorriSystems/vouchd"><img src="https://img.shields.io/badge/flagship-lean--proof-2563EB?style=flat-square&labelColor=111114" alt="Flagship: vouchd" /></a>
+  <a href="https://github.com/SorriSystems/vouchd/blob/main/Vouch/HygieneCheck.lean"><img src="https://img.shields.io/badge/lean_4_kernel-146_theorems_%7C_0_sorry-059669?style=flat-square&labelColor=111114" alt="146 theorems, 0 sorry" /></a>
+  <a href="https://github.com/SorriSystems/vouchd/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/warm_eval-0.87_ms-111114?style=flat-square&labelColor=09090B" alt="0.87 ms warm eval" /></a>
+  <img src="https://img.shields.io/badge/website-TBA-111114?style=flat-square&labelColor=09090B" alt="Website: TBA" />
+</p>
+
+---
+
+### What We Build
+
+**Sorri Systems** builds proof-carrying execution verification for AI agents in Lean 4.
+
+Autonomous coding agents operate over opaque reasoning traces and routinely claim tests passed, files stayed in scope, or commands succeeded when OS state says otherwise. Rather than trying to interpret internal chain-of-thought, our engine verifies real execution boundaries: SHA-256 hash-chained tool traces, `O(N)` OS disk reconciliation, certified task contracts, and injective plain-English receipts compiled to native Lean 4 binaries.
+
+We follow an **open-core engine model**: the Lean 4 proof kernel, formal verification library, Policy IR compiler, examples, and native `--serve` verifier binary are open source under Apache-2.0 so anyone can audit the proofs and build custom harnesses on top. Sorri Systems' inline IDE agent plugin (Claude Code, Antigravity, Cursor hooks, out-of-band receipts, and Proof Inspector UI) is proprietary tooling currently **in private development** on top of the open engine.
+
+---
+
+### Flagship Open-Source Engine: [`vouchd`](https://github.com/SorriSystems/vouchd)
+
+A zero-dependency Lean 4 proof engine (`0` external Lake packages) and native NDJSON verification binary (`vouchd --serve`).
+
+| Property | Verified Baseline (`v0.3.0`) |
+| :--- | :--- |
+| **Formal Kernel Surface** | `146` Lean 4.36 theorems (`132` core + `14` examples, `0 sorry`, `0` opaque/partial/unsafe defs) |
+| **Axiom Footprint** | Strictly `[propext, Classical.choice, Quot.sound]` enforced on every `lake build` |
+| **Warm Daemon Latency** | `0.87 ms` (`10` events) / `5.48 ms` (`100` events) / `54.46 ms` (`1,000` events) via `--serve` |
+| **OS Disk Reconciliation** | `O(N)` `Std.HashMap` diff (`4.55 ms` for `100` files, `273.9 ms` for `5,000` files) |
+| **Cryptographic Trace Chain** | Pure-Lean FIPS 180-4 SHA-256 (`vd-v2` length-prefixed preimages, `6/6` NIST vectors) |
+| **Plain-English Receipts** | Proved injective, control-char-free rendering (`renderTraceReceipt_injective`) |
+| **Testing & Audit Status** | `57/57` local `lake build` + CLI fixtures verified (Windows x64); cross-OS CI configured; no third-party audit yet |
+| **Inline IDE Plugin** | **In Development (Private)** - hooks, out-of-band receipts, multi-host setup, SEP-1865 inspector (`63/63` local tests) |
+
+---
+
+### Engineering Standards
+
+- **Compile-time hygiene gate:** Every `lake build` runs `Vouch.HygieneCheck`, blocking `sorryAx`, `native_decide`, `partial`/`unsafe`/`opaque` defs, custom axioms, and unlinked proof fields.
+- **Explicit TCB boundaries:** Every repository separates mathematically proved kernel properties from the explicit trusted computing base ([SECURITY.md](https://github.com/SorriSystems/vouchd/blob/main/SECURITY.md)).
+- **Fail-closed by default:** Tampered hash chains, unattested shell-bypass disk writes, malformed JSON payloads, and exposed credentials halt verification with exit code `2`.
+- **Reproducible native binaries:** Built directly from Lean 4 with zero external dependencies and verified via `./scripts/build-and-test.sh`.
+
+---
+
+<p align="center">
+  <img src="./assets/sorri-pfp-loop.gif" alt="Sorri Systems Mark" width="44" height="44" /><br />
+  <sub>
+    <a href="https://github.com/SorriSystems/vouchd">vouchd</a> &middot;
+    <a href="https://github.com/SorriSystems/vouchd/blob/main/SECURITY.md">Security &amp; TCB</a> &middot;
+    Website: TBA
+  </sub>
+</p>
