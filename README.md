@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://sorri.world">
-    <img src="./assets/sorri-hero-banner.gif" alt="Sorri Systems - Proof-Carrying Verification in Lean 4" width="100%" />
+    <img src="./assets/sorri-hero-banner.gif?v=2" alt="Sorri Systems - Proof-Carrying Verification" width="100%" />
   </a>
 </p>
 
@@ -36,7 +36,7 @@ A zero-dependency Lean 4 proof engine (`0` external Lake packages) and native ND
 | **Cryptographic Trace Chain** | Pure-Lean FIPS 180-4 SHA-256 (`vd-v2` length-prefixed preimages, `6/6` NIST vectors) |
 | **Plain-English Receipts** | Proved injective, control-char-free rendering (`renderTraceReceipt_injective`) |
 | **Testing & Audit Status** | `57/57` local `lake build` + CLI fixtures verified (Windows x64); cross-OS CI configured; no third-party audit yet |
-| **Inline IDE Plugin** | **In Development (Private)** - hooks, out-of-band receipts, multi-host setup, SEP-1865 inspector (`63/63` local tests) |
+| **Inline IDE Plugin** | **In Development (Private)** - hooks, out-of-band receipts, multi-host setup, SEP-1865 inspector (`64/64` local tests) |
 
 ---
 
@@ -55,6 +55,7 @@ A zero-dependency Lean 4 proof engine (`0` external Lake packages) and native ND
     <a href="https://github.com/SorriSystems/vouchd">vouchd</a> &middot;
     <a href="https://sorri.world/docs">Docs</a> &middot;
     <a href="https://sorri.world/security">Security &amp; TCB</a> &middot;
+    <a href="https://sorri.world/changelog">Changelog</a> &middot;
     <a href="https://sorri.world">sorri.world</a>
   </sub>
 </p>
