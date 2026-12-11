@@ -6,8 +6,8 @@
 
 <p align="center">
   <a href="https://github.com/SorriSystems/vouchd"><img src="https://img.shields.io/badge/flagship-vouchd-2563EB?style=flat-square&labelColor=111114" alt="Flagship: vouchd" /></a>
-  <a href="https://github.com/SorriSystems/vouchd/blob/main/Vouch/HygieneCheck.lean"><img src="https://img.shields.io/badge/lean_4_kernel-146_theorems_%7C_0_sorry-059669?style=flat-square&labelColor=111114" alt="146 theorems, 0 sorry" /></a>
-  <a href="https://github.com/SorriSystems/vouchd/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/warm_eval-0.87_ms-111114?style=flat-square&labelColor=09090B" alt="0.87 ms warm eval" /></a>
+  <a href="https://github.com/SorriSystems/vouchd/blob/main/Vouch/HygieneCheck.lean"><img src="https://img.shields.io/badge/lean_4_kernel-182_theorems_%7C_0_sorry-059669?style=flat-square&labelColor=111114" alt="182 theorems, 0 sorry" /></a>
+  <a href="https://github.com/SorriSystems/vouchd/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/warm_eval-0.90_ms-111114?style=flat-square&labelColor=09090B" alt="0.90 ms warm eval" /></a>
   <a href="https://sorri.world"><img src="https://img.shields.io/badge/site-sorri.world-2563EB?style=flat-square&labelColor=111114" alt="Website: sorri.world" /></a>
 </p>
 
@@ -19,7 +19,7 @@
 
 Autonomous coding agents operate over opaque reasoning traces and routinely claim tests passed, files stayed in scope, or commands succeeded when OS state says otherwise. Rather than trying to interpret internal chain-of-thought, our engine verifies real execution boundaries: SHA-256 hash-chained tool traces, `O(N)` OS disk reconciliation, certified task contracts, and injective plain-English receipts compiled to native Lean 4 binaries.
 
-We follow an **open-core engine model**: the Lean 4 proof kernel, formal verification library, Policy IR compiler, examples, and native `--serve` verifier binary are open source under Apache-2.0 so anyone can audit the proofs and build custom harnesses on top. Sorri Systems' inline IDE agent plugin (Claude Code, Antigravity, Cursor hooks, out-of-band receipts, and Proof Inspector UI) is proprietary tooling currently **in private development** on top of the open engine.
+We follow an **open-core engine model**: the Lean 4 proof kernel, formal verification library, Policy IR compiler, examples, and native `--serve` verifier binary are open source under Apache-2.0 so anyone can audit the proofs and build custom harnesses on top. Sorri Systems' inline IDE agent plugin (Claude Code, Antigravity, Grok Build / Cursor hooks, out-of-band receipts, and Proof Inspector UI) is proprietary tooling currently **in private development** on top of the open engine.
 
 ---
 
@@ -29,14 +29,14 @@ A zero-dependency Lean 4 proof engine (`0` external Lake packages) and native ND
 
 | Property | Verified Baseline (`v0.3.0`) |
 | :--- | :--- |
-| **Formal Kernel Surface** | `146` Lean 4.36 theorems (`132` core + `14` examples, `0 sorry`, `0` opaque/partial/unsafe defs) |
+| **Formal Kernel Surface** | `182` Lean 4.36 theorems (`162` core + `20` examples, `0 sorry`, `0` opaque/partial/unsafe defs) |
 | **Axiom Footprint** | Strictly `[propext, Classical.choice, Quot.sound]` enforced on every `lake build` |
-| **Warm Daemon Latency** | `0.87 ms` (`10` events) / `5.48 ms` (`100` events) / `54.46 ms` (`1,000` events) via `--serve` |
-| **OS Disk Reconciliation** | `O(N)` `Std.HashMap` diff (`4.55 ms` for `100` files, `273.9 ms` for `5,000` files) |
-| **Cryptographic Trace Chain** | Pure-Lean FIPS 180-4 SHA-256 (`vd-v2` length-prefixed preimages, `6/6` NIST vectors) |
+| **Warm Daemon Latency** | `0.90 ms` (`10` events) / `5.26 ms` (`100` events) / `56.5 ms` (`1,000` events; `12.3 ms` `+5` O(delta) append) via `--serve` |
+| **OS Disk Reconciliation** | `O(N)` `Std.HashMap` diff (`4.32 ms` for `100` files, `229.1 ms` for `5,000` files) |
+| **Cryptographic Trace Chain** | Pure-Lean FIPS 180-4 SHA-256 (`vd-v2` proved-injective preimages, `O(|delta|)` suffix verification, `6/6` NIST vectors) |
 | **Plain-English Receipts** | Proved injective, control-char-free rendering (`renderTraceReceipt_injective`) |
-| **Testing & Audit Status** | `57/57` local `lake build` + CLI fixtures verified (Windows x64); cross-OS CI configured; no third-party audit yet |
-| **Inline IDE Plugin** | **In Development (Private)** - hooks, out-of-band receipts, multi-host setup, SEP-1865 inspector (`64/64` local tests) |
+| **Testing & Audit Status** | `59/59` local `lake build` + CLI fixtures verified (Windows x64); cross-OS CI configured; no third-party audit yet |
+| **Inline IDE Plugin** | **In Development (Private)** - multi-host hook adapter (Antigravity, Claude Code, Grok Build / Cursor), shell test capture, out-of-band receipts, SEP-1865 inspector (`83/83` local tests across `21` suites) |
 
 ---
 
