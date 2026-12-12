@@ -36,7 +36,7 @@ A zero-dependency Lean 4 proof engine (`0` external Lake packages) and native ND
 | **Cryptographic Trace Chain** | Pure-Lean FIPS 180-4 SHA-256 (`vd-v2` proved-injective preimages, `O(|delta|)` suffix verification, `6/6` NIST vectors) |
 | **Plain-English Receipts** | Proved injective, control-char-free rendering (`renderTraceReceipt_injective`) |
 | **Testing & Audit Status** | `59/59` local `lake build` + CLI fixtures verified (Windows x64); cross-OS CI configured; no third-party audit yet |
-| **Inline IDE Plugin** | **In Development (Private)** - multi-host hook adapter (Antigravity, Claude Code, Grok Build / Cursor), shell test capture, out-of-band receipts, SEP-1865 inspector (`83/83` local tests across `21` suites) |
+| **Inline IDE Plugin** | **In Development (Private)** - multi-host hook adapter (Antigravity, Claude Code, Grok Build / Cursor), frozen `.vouchd.json` policy contracts, shell test capture, out-of-band receipts, SEP-1865 inspector (`89/89` local tests across `22` suites) |
 
 ---
 
