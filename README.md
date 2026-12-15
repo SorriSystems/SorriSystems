@@ -6,8 +6,8 @@
 
 <p align="center">
   <a href="https://github.com/SorriSystems/vouchd"><img src="https://img.shields.io/badge/flagship-vouchd-2563EB?style=flat-square&labelColor=111114" alt="Flagship: vouchd" /></a>
-  <a href="https://github.com/SorriSystems/vouchd/blob/main/Vouch/HygieneCheck.lean"><img src="https://img.shields.io/badge/lean_4_kernel-189_theorems_%7C_0_sorry-059669?style=flat-square&labelColor=111114" alt="189 theorems, 0 sorry" /></a>
-  <a href="https://github.com/SorriSystems/vouchd/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/warm_eval-0.90_ms-111114?style=flat-square&labelColor=09090B" alt="0.90 ms warm eval" /></a>
+  <a href="https://github.com/SorriSystems/vouchd/blob/main/Vouch/HygieneCheck.lean"><img src="https://img.shields.io/badge/lean_4_kernel-218_theorems_%7C_0_sorry-059669?style=flat-square&labelColor=111114" alt="218 theorems, 0 sorry" /></a>
+  <a href="https://github.com/SorriSystems/vouchd/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/warm_eval-0.65_ms-111114?style=flat-square&labelColor=09090B" alt="0.65 ms warm eval" /></a>
   <a href="https://sorri.world"><img src="https://img.shields.io/badge/site-sorri.world-2563EB?style=flat-square&labelColor=111114" alt="Website: sorri.world" /></a>
 </p>
 
@@ -29,14 +29,14 @@ A zero-dependency Lean 4 proof engine (`0` external Lake packages) and native ND
 
 | Property | Verified Baseline (`v0.3.0`) |
 | :--- | :--- |
-| **Formal Kernel Surface** | `189` Lean 4.36 theorems (`167` core + `22` examples, `0 sorry`, `0` opaque/partial/unsafe defs) |
+| **Formal Kernel Surface** | `218` Lean 4.36 theorems (`191` core + `27` examples, `0 sorry`, `0` opaque/partial/unsafe defs) |
 | **Axiom Footprint** | Strictly `[propext, Classical.choice, Quot.sound]` enforced on every `lake build` |
-| **Warm Daemon Latency** | `0.90 ms` (`10` events) / `5.26 ms` (`100` events) / `56.5 ms` (`1,000` events; `12.3 ms` `+5` O(delta) append) via `--serve` |
-| **OS Disk Reconciliation** | `O(N)` `Std.HashMap` diff (`4.32 ms` for `100` files, `229.1 ms` for `5,000` files) |
+| **Warm Daemon Latency** | `0.65 ms` (`10` events) / `5.19 ms` (`100` events) / `51.2 ms` (`1,000` events; `12.3 ms` `+5` O(delta) append) via `--serve` |
+| **OS Disk Reconciliation** | Pre-canonicalized `O(N)` `Std.HashMap` diff (`4.75 ms` for `100` files, `224.0 ms` for `5,000` files; `84.5 ms` w/ 13 ignored prefixes, `6.24x` faster) |
 | **Cryptographic Trace Chain** | Pure-Lean FIPS 180-4 SHA-256 (`vd-v2` proved-injective preimages, `O(|delta|)` suffix verification, `6/6` NIST vectors) |
 | **Plain-English Receipts** | Proved injective, control-char-free rendering (`renderTraceReceipt_injective`) |
 | **Testing & Audit Status** | `59/59` local `lake build` + CLI fixtures verified (Windows x64); cross-OS CI configured; no third-party audit yet |
-| **Inline IDE Plugin** | **In Development (Private)** - multi-host hook adapter (Antigravity, Claude Code, Grok Build / Cursor), turn-scoped multi-turn sessions, pre-turn frozen `.gitignore`/`.vouchdignore`/`.vouchd.json` policies, shell test capture, out-of-band receipts, SEP-1865 inspector (`99/99` local tests across `23` suites) |
+| **Inline IDE Plugin** | **In Development (Private)** - multi-host hook adapter (Antigravity, Claude Code, Grok Build / Cursor), turn-scoped multi-turn sessions, pre-turn frozen `.gitignore`/`.vouchdignore`/`.vouchd.json` policies, shell test capture, out-of-band receipts, SEP-1865 inspector (`100/100` local tests across `23` suites) |
 
 ---
 
