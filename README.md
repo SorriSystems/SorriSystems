@@ -27,7 +27,7 @@ We follow an **open-core engine model**: the Lean 4 proof kernel, formal verific
 
 A zero-dependency Lean 4 proof engine (`0` external Lake packages) and native NDJSON verification binary (`vouchd --serve`).
 
-| Property | Verified Baseline (`v0.3.0`) |
+| Property | Verified Baseline (`v0.4.0`) |
 | :--- | :--- |
 | **Formal Kernel Surface** | `218` Lean 4.36 theorems (`191` core + `27` examples, `0 sorry`, `0` opaque/partial/unsafe defs) |
 | **Axiom Footprint** | Strictly `[propext, Classical.choice, Quot.sound]` enforced on every `lake build` |
@@ -35,8 +35,8 @@ A zero-dependency Lean 4 proof engine (`0` external Lake packages) and native ND
 | **OS Disk Reconciliation** | Pre-canonicalized `O(N)` `Std.HashMap` diff (`4.75 ms` for `100` files, `224.0 ms` for `5,000` files; `84.5 ms` w/ 13 ignored prefixes, `6.24x` faster) |
 | **Cryptographic Trace Chain** | Pure-Lean FIPS 180-4 SHA-256 (`vd-v2` proved-injective preimages, `O(|delta|)` suffix verification, `6/6` NIST vectors) |
 | **Plain-English Receipts** | Proved injective, control-char-free rendering (`renderTraceReceipt_injective`) |
-| **Testing & Audit Status** | `59/59` local `lake build` + CLI fixtures verified (Windows x64); cross-OS CI configured; no third-party audit yet |
-| **Inline IDE Plugin** | **In Development (Private)** - multi-host hook adapter (Antigravity, Claude Code, Grok Build / Cursor), turn-scoped multi-turn sessions, pre-turn frozen `.gitignore`/`.vouchdignore`/`.vouchd.json` policies, shell test capture, out-of-band receipts, SEP-1865 inspector (`100/100` local tests across `23` suites) |
+| **Testing & Distribution** | `59/59` `lake build` + CLI fixtures passing across Ubuntu, macOS, and Windows CI; prebuilt `v0.4.0` binaries + `SHA256SUMS.txt` live on [GitHub Releases](https://github.com/SorriSystems/vouchd/releases/tag/v0.4.0); no third-party audit yet |
+| **Inline IDE Plugin** | **In Development (Private)** - zero-compile `v0.4.0` binary install, multi-host hook adapter (Antigravity, Claude Code, Grok Build / Cursor), turn-scoped multi-turn sessions, pre-turn frozen `.gitignore`/`.vouchdignore`/`.vouchd.json` policies, shell test capture, out-of-band receipts, SEP-1865 inspector (`101/101` local tests across `23` suites) |
 
 ---
 
