@@ -36,7 +36,7 @@ A zero-dependency Lean 4 proof engine (`0` external Lake packages) and native ND
 | **Cryptographic Trace Chain** | Pure-Lean FIPS 180-4 SHA-256 (`vd-v2` proved-injective preimages, `O(|delta|)` suffix verification, `6/6` NIST vectors) |
 | **Plain-English Receipts** | Proved injective, control-char-free rendering (`renderTraceReceipt_injective`) |
 | **Testing & Distribution** | `59/59` `lake build` + CLI fixtures passing across Ubuntu, macOS, and Windows CI; prebuilt `v0.4.0` binaries + `SHA256SUMS.txt` live on [GitHub Releases](https://github.com/SorriSystems/vouchd/releases/tag/v0.4.0); no third-party audit yet |
-| **Inline IDE Plugin** | **In Development (Private)** - zero-compile `v0.4.0` binary install, multi-host hook adapter (Antigravity, Claude Code, Grok Build / Cursor), turn-scoped multi-turn sessions, pre-turn frozen `.gitignore`/`.vouchdignore`/`.vouchd.json` policies, shell test capture, out-of-band receipts, SEP-1865 inspector (`101/101` local tests across `23` suites) |
+| **Inline IDE Plugin** | **In Development (Private)** - zero-compile `v0.4.0` binary install, persistent warm auto-daemon (`4.10 ms` IPC, `16.2x` faster than cold spawn), multi-host hook adapter (Antigravity, Claude Code, Grok Build / Cursor), turn-scoped multi-turn sessions, pre-turn frozen `.gitignore`/`.vouchdignore`/`.vouchd.json` policies, shell test capture, out-of-band receipts, SEP-1865 inspector (`109/109` local tests across `24` suites) |
 
 ---
 
