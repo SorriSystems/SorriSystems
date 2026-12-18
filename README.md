@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/SorriSystems/vouchd"><img src="https://img.shields.io/badge/flagship-vouchd-2563EB?style=flat-square&labelColor=111114" alt="Flagship: vouchd" /></a>
-  <a href="https://github.com/SorriSystems/vouchd/blob/main/Vouch/HygieneCheck.lean"><img src="https://img.shields.io/badge/lean_4_kernel-274_theorems_%7C_0_sorry-059669?style=flat-square&labelColor=111114" alt="274 theorems, 0 sorry" /></a>
+  <a href="https://github.com/SorriSystems/vouchd/blob/main/Vouch/HygieneCheck.lean"><img src="https://img.shields.io/badge/lean_4_kernel-278_theorems_%7C_0_sorry-059669?style=flat-square&labelColor=111114" alt="278 theorems, 0 sorry" /></a>
   <a href="https://github.com/SorriSystems/vouchd/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/warm_eval-0.65_ms-111114?style=flat-square&labelColor=09090B" alt="0.65 ms warm eval" /></a>
   <a href="https://sorri.world"><img src="https://img.shields.io/badge/site-sorri.world-2563EB?style=flat-square&labelColor=111114" alt="Website: sorri.world" /></a>
 </p>
@@ -27,16 +27,16 @@ We follow an **open-core engine model**: the Lean 4 proof kernel, formal verific
 
 A zero-dependency Lean 4 proof engine (`0` external Lake packages) and native NDJSON verification binary (`vouchd --serve`).
 
-| Property | Verified Baseline (`v0.4.3`) |
+| Property | Verified Baseline (`v0.4.4`) |
 | :--- | :--- |
-| **Formal Kernel Surface** | `274` Lean 4.37 theorems (`225` core + `49` examples, `0 sorry`, `0` opaque/partial/unsafe defs) |
-| **Axiom Footprint & Replay** | Strictly `[propext, Classical.choice, Quot.sound]` enforced on every `lake build`, plus independent `.olean` kernel replay (`lake exe replaycheck`, `100,054` constants) |
+| **Formal Kernel Surface** | `278` Lean 4.37 theorems (`225` core + `53` examples, `0 sorry`, `0` opaque/partial/unsafe defs) |
+| **Axiom Footprint & Replay** | Strictly `[propext, Classical.choice, Quot.sound]` enforced on every `lake build`, plus independent `.olean` kernel replay (`lake exe replaycheck`, `100,103` constants) |
 | **Warm Daemon Latency** | `0.65 ms` (`10` events) / `5.19 ms` (`100` events) / `51.2 ms` (`1,000` events; `12.3 ms` `+5` O(delta) append) via `--serve` |
 | **OS Disk Reconciliation** | Pre-canonicalized `O(N)` `Std.HashMap` diff (`4.75 ms` for `100` files, `224.0 ms` for `5,000` files; `84.5 ms` w/ 13 ignored prefixes, `6.24x` faster) |
 | **Cryptographic Trace Chain** | Pure-Lean FIPS 180-4 SHA-256 (`vd-v2` proved-injective preimages, `O(|delta|)` suffix verification, `6/6` NIST vectors) |
 | **Plain-English Receipts** | Proved injective, control-char-free rendering (`renderTraceReceipt_injective`) |
-| **Testing & Distribution** | `69/69` `lake build` + independent `.olean` kernel replay + 4 CLI fixtures passing across Ubuntu, macOS, and Windows CI; prebuilt `v0.4.3` binaries + `SHA256SUMS.txt` live on [GitHub Releases](https://github.com/SorriSystems/vouchd/releases/tag/v0.4.3); no third-party audit yet |
-| **Inline IDE Plugin** | **Closed Beta Signup Open ([sorri.world/beta](https://sorri.world/beta))** - zero-compile `v0.4.3` binary install, persistent warm auto-daemon (`4.10 ms` IPC, `16.2x` faster than cold spawn), multi-host hook adapter (Antigravity, Claude Code, Grok Build / Cursor), turn-scoped multi-turn sessions, pre-turn frozen `.gitignore`/`.vouchdignore`/`.vouchd.json` E4 policies (`allowedDirs`, `forbiddenPaths`, `forbiddenCommands`, `requireCleanProofBuild`), shell test capture, offline Ed25519 device-bound holder licensing + Ed25519-signed PR receipts, multi-turn SEP-1865 inspector, closed-source beta packager + live 3-host dogfooding (`135/135` local tests across `29` suites) |
+| **Testing & Distribution** | `69/69` `lake build` + independent `.olean` kernel replay + 4 CLI fixtures passing across Ubuntu, macOS, and Windows CI (SHA-pinned workflows); prebuilt `v0.4.4` binaries + `SHA256SUMS.txt` live on [GitHub Releases](https://github.com/SorriSystems/vouchd/releases/tag/v0.4.4); no third-party audit yet |
+| **Inline IDE Plugin** | **Closed Beta ([sorri.world/drop](https://sorri.world/drop))** - zero-compile `v0.4.4` binary install, persistent warm auto-daemon (`4.10 ms` IPC, `16.2x` faster than cold spawn), multi-host hook adapter (Antigravity, Claude Code, Grok Build / Cursor), turn-scoped multi-turn sessions, pre-turn frozen `.gitignore`/`.vouchdignore`/`.vouchd.json` E4 policies (`allowedDirs`, `forbiddenPaths`, `forbiddenCommands`, `requireCleanProofBuild`), shell test capture, offline Ed25519 device-bound holder licensing + Ed25519-signed PR receipts, multi-turn SEP-1865 inspector, Wave 1 Round 2 security hardening (`140/140` local tests across `29` suites) |
 
 ---
 
